@@ -842,9 +842,18 @@ let facturation = {
         factureValidationForm.find("#montant-payer").val(facture.montantTtc);
         factureValidationForm.find("#montant-rendu").val(montantRendu);
 
-        factureValidationForm.find("button[type='submit']").text(btnId=== "validate-facture" ? "Valider" : "Enregistrer");
+        if(btnId=== "validate-facture") {
+            factureValidationForm.find("button[type='submit']").text("Valider");
+            factureValidationForm.attr("onsubmit", "facturation.customMessageOnValidationFormSubmit(event)");
+        }
 
-        factureValidationForm.attr("onsubmit", btnId === "validate-facture" ? "facturation.customMessageOnValidationFormSubmit(event)" : "facturation.saveValidationData(event)");
+        if(btnId=== "details-facture") {
+            factureValidationForm.find("button[type='submit']").text("Enregistrer");
+            factureValidationForm.attr("onsubmit", "facturation.saveValidationData(event)");
+        }
+
+        
+
     },
     setValidatonFormRecapTable: function () {
         var $validationFormRecpaTable = $("table.invoice-validation-table");
